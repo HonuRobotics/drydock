@@ -76,6 +76,23 @@ python3-wxgtk4.0
 libgstreamer1.0-dev
 libgstreamer-plugins-base1.0-dev
 
+# ---- PX4 firmware build dependencies --------------------------------------
+# PX4 SITL (v1.18.0, the first release that knows Lyrical's gz-transport 15) is
+# built from source in ~/maritime_ws/thirdparty, like ArduPilot, and needs
+# almost nothing that is not already here: the compiler, cmake and Gazebo's
+# development files come with the rest of the image. The long package list in
+# PX4's own Tools/setup/ubuntu.sh is mostly for NuttX targets, lint and
+# coverage, none of which SITL uses.
+#
+# ninja is the one addition. PX4's Makefile uses it when it is installed and
+# falls back to make when it is not; both work, but PX4's documentation and
+# ours describe the ninja output.
+#
+# As with ArduPilot, PX4's Python requirements (empy 3.3.4, kconfiglib and the
+# rest of Tools/setup/requirements.txt) stay out of this file and go in a venv
+# inside the PX4 checkout. python3-venv is already in the base image.
+ninja-build
+
 # ---- misc -----------------------------------------------------------------
 libbluetooth-dev
 libcwiid-dev
